@@ -4,13 +4,13 @@ import { createPortal } from "react-dom"; // 把广告放进 MDX 正文，不改
 import AdSlot from "./ad-slot"; // 广告加载和沙箱都由 AdSlot 负责。
 import { ads, type AdSlotConfig } from "@/lib/ads";
 
-export function AdBreak() { // 版块之间的广告：桌面 728x90，手机换成 300x250，避免横幅被裁切。
-  return <><AdSlot ad={ads.banner728} className="ad-slot-desktop" /><AdSlot ad={ads.banner300} className="ad-slot-mobile" /></>;
+export function AdBreak() { // 版块之间的广告：原生横幅（不走 iframe），电脑和手机各一个位，位置不变。
+  return <><AdSlot ad={ads.nativeBreak} className="ad-slot-desktop" /><AdSlot ad={ads.nativeBreak} className="ad-slot-mobile" /></>;
 }
 
-// 2026-11-30 优化：正文第 2 个二级标题前只放 1 次 300x250（减少同页重复 key），第 4 个二级标题前上提原生广告提高可见率。
+// 2026-12-12 改造：第 2 个二级标题前的 300x250 iframe 横幅原地换成原生横幅，第 4 个二级标题前的原生位不动。
 const IN_ARTICLE_SLOTS: Array<{ index: number; ad: AdSlotConfig }> = [
-  { index: 1, ad: ads.banner300 },
+  { index: 1, ad: ads.nativeInArticle },
   { index: 3, ad: ads.native },
 ];
 
